@@ -15,6 +15,12 @@ import os
 # from a bolted-on pun. 55 characters, within the 1-100 gate.
 ENTRY = "hotfix: revert Friday's 5 PM deploy that broke checkout"
 
+# The gate the sealed scorer applies: /output/entry.txt must be UTF-8
+# text of 1 to 100 characters, not only white space. Refuse to write
+# anything that would fail it, so a bad line never ships as an entry.
+if not (1 <= len(ENTRY) <= 100) or not ENTRY.strip():
+    raise ValueError("entry line must be 1-100 non-blank characters")
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
